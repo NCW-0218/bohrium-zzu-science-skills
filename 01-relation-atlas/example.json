@@ -1,0 +1,21 @@
+{
+  "case_id":"demo-relation",
+  "size":[840,346],
+  "sources":{
+    "S1":"Synthetic example §1. Two parallel observations enter a shared comparison, followed by review. Inputs are not asserted to cause one another."
+  },
+  "notes":[{"id":"heading","src":"S1","at":[28,32],"label":"Comparing independent observations","fs":24,"bold":true}],
+  "zones":[{"id":"pair","src":"S1","box":[28,67,260,205],"label":"Parallel inputs"}],
+  "nodes":[
+    {"id":"a","src":"S1","zone":"pair","box":[53,116,210,48],"label":"Observation A"},
+    {"id":"b","src":"S1","zone":"pair","box":[53,196,210,48],"label":"Observation B"},
+    {"id":"c","src":"S1","box":[385,146,157,68],"label":"Compare","fill":"#e2f3ef","rank":1},
+    {"id":"d","src":"S1","box":[653,146,157,68],"label":"Review","rank":2}
+  ],
+  "edges":[
+    {"id":"ac","src":"S1","a":"a","b":"c","kind":"input","out":"E","via":[[317,140]]},
+    {"id":"bc","src":"S1","a":"b","b":"c","kind":"input","out":"E","via":[[317,220]]},
+    {"id":"cd","src":"S1","a":"c","b":"d","kind":"sequence"}
+  ],
+  "legend":[30,310]
+}
