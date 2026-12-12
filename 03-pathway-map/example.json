@@ -1,0 +1,20 @@
+{
+  "case_id":"demo-pathway",
+  "size":[850,406],
+  "sources":{
+    "S1":"Synthetic example §1. In one compartment, fictional factor A activates B, B inhibits C, and C is associated with A. No numerical scale."
+  },
+  "notes":[{"id":"heading","src":"S1","at":[27,32],"label":"Signed effects and a separate association","fs":24,"bold":true}],
+  "zones":[{"id":"scope","src":"S1","box":[25,66,800,252],"label":"Compartment X"}],
+  "nodes":[
+    {"id":"a","src":"S1","zone":"scope","box":[83,141,146,62],"label":"Factor A","shape":"ellipse","kind":"factor"},
+    {"id":"b","src":"S1","zone":"scope","box":[352,141,146,62],"label":"Factor B","shape":"ellipse","kind":"factor"},
+    {"id":"c","src":"S1","zone":"scope","box":[620,141,146,62],"label":"Factor C","shape":"ellipse","kind":"factor"}
+  ],
+  "edges":[
+    {"id":"ab","src":"S1","a":"a","b":"b","kind":"activation","basis":"explicit signed statement"},
+    {"id":"bc","src":"S1","a":"b","b":"c","kind":"inhibition","basis":"explicit signed statement"},
+    {"id":"ca","src":"S1","a":"c","b":"a","kind":"association","out":"S","in":"S","via":[[693,271],[156,271]]}
+  ],
+  "legend":[28,361]
+}
