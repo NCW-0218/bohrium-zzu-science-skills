@@ -1,0 +1,28 @@
+{
+  "case_id":"demo-apparatus",
+  "size":[896,460],
+  "sources":{
+    "S1":"Synthetic example §1. Water flows from a reservoir through a meter to a collector. A separate recorder receives the meter signal.",
+    "S2":"Synthetic example §2. First record the reading, then review it. Layout is schematic."
+  },
+  "notes":[{"id":"heading","src":"S1","at":[27,32],"label":"Water flow and measurement record","fs":24,"bold":true}],
+  "zones":[
+    {"id":"rig","src":"S1","box":[24,65,848,191],"label":"A    Components"},
+    {"id":"steps","src":"S2","box":[24,271,848,114],"label":"B    Order of work","fill":"#f7f3ea","color":"#754623"}
+  ],
+  "nodes":[
+    {"id":"tank","src":"S1","zone":"rig","box":[52,113,160,82],"label":"Reservoir","shape":"tank","role":"source","ports":{"E":"out"}},
+    {"id":"meter","src":"S1","zone":"rig","box":[369,124,158,60],"label":"Meter","role":"through","ports":{"W":"in","E":"out","S":"out"}},
+    {"id":"jar","src":"S1","zone":"rig","box":[682,113,160,82],"label":"Collector","shape":"tank","role":"sink","ports":{"W":"in"}},
+    {"id":"log","src":"S1","zone":"rig","box":[561,204,129,39],"label":"Recorder","color":"#664096"},
+    {"id":"one","src":"S2","zone":"steps","box":[185,310,197,49],"label":"1   Record","step":1,"color":"#754623"},
+    {"id":"two","src":"S2","zone":"steps","box":[515,310,197,49],"label":"2   Review","step":2,"color":"#754623"}
+  ],
+  "edges":[
+    {"id":"feed","src":"S1","a":"tank","b":"meter","kind":"material","out":"E","in":"W","label":"Water"},
+    {"id":"delivery","src":"S1","a":"meter","b":"jar","kind":"material","out":"E","in":"W"},
+    {"id":"data","src":"S1","a":"meter","b":"log","kind":"signal","out":"S","in":"W","via":[[448,223.5]]},
+    {"id":"step","src":"S2","a":"one","b":"two","kind":"next"}
+  ],
+  "legend":[26,423]
+}
